@@ -218,9 +218,6 @@ class Overcooked2World(World):
     # Autoworld Hooks
 
     def generate_early(self):
-        # 0.0 to 1.0 where 1.0 is World Record
-        self.star_threshold_scale = self.options.star_threshold_scale / 100.0
-
         # Parse DLCOptionSet back into enums
         self.enabled_dlc = {Overcooked2Dlc(x) for x in self.options.include_dlcs.value}
 
@@ -490,9 +487,10 @@ class Overcooked2World(World):
             level_id = str(oc2_location_name_to_id[location.name])
             on_level_completed[level_id] = [item_to_unlock_event(location.item.name)]
 
-        # Put it all together
+        # 0.0 to 1.0 where 1.0 is World Record
         star_threshold_scale = self.options.star_threshold_scale / 100
 
+        # Put it all together
         base_data = {
             # Changes Inherent to rando
             "DisableAllMods": False,
