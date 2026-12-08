@@ -181,7 +181,7 @@ class HatInTimeWorld(World):
                                 self.excluded_bonuses.append(key)
                                 break
                     else:
-                        # No more excluded_dw in slot data
+                        # No more excluded_bonuses in slot data
                         break
 
         # Options in slot data should already be adjusted properly
