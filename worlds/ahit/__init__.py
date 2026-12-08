@@ -157,6 +157,32 @@ class HatInTimeWorld(World):
                     else:
                         # No more dw in slot data
                         break
+                        
+            # Set excluded deathwishes and bonuses from slot data
+            # Need to get the key from dw_classes because slot data only has dw_classes values
+            # excluded_dws and excluded_bonuses are lists of dw_classes keys
+            if self.is_dw():
+                dw_count = len(dw_classes)
+                for i in range(dw_count):
+                    if f"excluded_dw{i}" in slot_data:
+                        dw_class = slot_data[f"excluded_dw{i}"]
+                        for key, value in dw_classes.items():
+                            if value == dw_class:
+                                self.excluded_dws.append(key)
+                                break
+                    else:
+                        # No more excluded_dw in slot data
+                        break
+                for i in range(dw_count):
+                    if f"excluded_bonus{i}" in slot_data:
+                        dw_class = slot_data[f"excluded_bonus{i}"]
+                        for key, value in dw_classes.items():
+                            if value == dw_class:
+                                self.excluded_bonuses.append(key)
+                                break
+                    else:
+                        # No more excluded_dw in slot data
+                        break
 
         # Options in slot data should already be adjusted properly
         if not self.fake_gen:

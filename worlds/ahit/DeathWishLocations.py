@@ -148,21 +148,23 @@ dw_classes = {
 
 
 def create_dw_regions(world: "HatInTimeWorld"):
-    if world.options.DWExcludeAnnoyingContracts:
-        for name in annoying_dws:
-            world.excluded_dws.append(name)
-
-    if not world.options.DWEnableBonus and world.options.DWAutoCompleteBonuses:
-        for name in death_wishes:
-            world.excluded_bonuses.append(name)
-    if world.options.DWExcludeAnnoyingBonuses and not world.options.DWAutoCompleteBonuses:
-        for name in annoying_bonuses:
-            world.excluded_bonuses.append(name)
-
-    if world.options.DWExcludeCandles:
-        for name in dw_candles:
-            if name not in world.excluded_dws:
+    # excluded dws and bonuses already built from slot data if UT
+    if not world.fake_gen:
+        if world.options.DWExcludeAnnoyingContracts:
+            for name in annoying_dws:
                 world.excluded_dws.append(name)
+
+        if not world.options.DWEnableBonus and world.options.DWAutoCompleteBonuses:
+            for name in death_wishes:
+                world.excluded_bonuses.append(name)
+        if world.options.DWExcludeAnnoyingBonuses and not world.options.DWAutoCompleteBonuses:
+            for name in annoying_bonuses:
+                world.excluded_bonuses.append(name)
+
+        if world.options.DWExcludeCandles:
+            for name in dw_candles:
+                if name not in world.excluded_dws:
+                    world.excluded_dws.append(name)
 
     spaceship = world.multiworld.get_region("Spaceship", world.player)
     dw_map: Region = create_region(world, "Death Wish Map")
