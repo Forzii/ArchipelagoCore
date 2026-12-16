@@ -78,7 +78,7 @@ def is_location_valid(world: "HatInTimeWorld", location: str) -> bool:
 
     # No need for all those event items if we're not doing candles
     if data.dlc_flags & HatDLC.death_wish:
-        if world.options.DWExcludeCandles and location in event_locs.keys():
+        if world.options.DWExcludeCandles and location in event_locs.keys() and not world.fake_gen:
             return False
 
         if world.options.DWShuffle and data.region in death_wishes and data.region not in world.dw_shuffle:
